@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情緒壓力指數評估 - 香港催眠訓練學院</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #fef2f2 50%, #f0f9ff 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        .option-btn {
+            transition: all 0.25s ease;
+        }
+
+        .option-btn:hover {
+            transform: translateX(8px);
+            background: white;
+            border-color: #94a3b8;
+        }
+
+        .progress-bar-inner {
+            transition: width 0.3s ease-in-out;
+            background: linear-gradient(90deg, #3b82f6, #ec4899);
+        }
+
+        .hidden { display: none; }
+
+        .btn-primary {
+            background: #1e293b;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: #334155;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            border: 2px solid #1e293b;
+            color: #1e293b;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+
+    <div id="main-container" class="max-w-xl w-full">
+        <!-- 開始介面 -->
+        <div id="start-screen" class="glass-card rounded-[2.5rem] p-10 text-center animate__animated animate__fadeIn">
+            <p class="text-slate-400 font-bold tracking-[0.25em] text-[10px] mb-2 uppercase">Hypnosis Training Academy HK</p>
+            <h2 class="text-slate-500 font-medium text-sm mb-6">香港催眠訓練學院</h2>
+            
+            <div class="mb-8">
+                <div class="w-20 h-20 bg-slate-800 rounded-3xl mx-auto flex items-center justify-center shadow-lg transform rotate-12">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">情緒壓力指數評估</h1>
+            <p class="text-slate-600 mb-10 leading-relaxed text-lg">
+                請根據現時你的情緒去作答<br>
+                了解自己當下的情緒有助增強自身的覺察力。
+            </p>
+
+            <button onclick="startQuiz()" class="btn-primary px-10 py-4 rounded-2xl font-bold text-lg w-full sm:w-auto">
+                開始評估
+            </button>
+        </div>
+
+        <!-- 測試介面 -->
+        <div id="quiz-screen" class="hidden glass-card rounded-[2.5rem] p-8 md:p-10 animate__animated animate__fadeIn">
+            <div class="flex justify-between items-center mb-6">
+                <span id="category-label" class="text-[10px] font-black uppercase tracking-widest text-blue-500 bg-blue-50 px-3 py-1 rounded-full">維度加載中</span>
+                <span id="progress-text" class="text-xs font-bold text-slate-400">01 / 30</span>
+            </div>
+            
+            <div class="w-full bg-slate-100 h-1.5 rounded-full mb-10 overflow-hidden">
+                <div id="progress-bar" class="progress-bar-inner h-full w-0"></div>
+            </div>
+
+            <div class="min-h-[100px] mb-10">
+                <h2 id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 leading-snug">載入題目中...</h2>
+            </div>
+
+            <div class="space-y-3">
+                <button onclick="recordAnswer(0)" class="option-btn w-full p-5 text-left bg-white/50 border border-slate-100 rounded-2xl flex items-center group">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mr-4 group-hover:bg-blue-500 group-hover:text-white transition-colors font-bold text-slate-400">A</div>
+                    <span class="text-slate-700 font-medium">從不 / 完全沒有</span>
+                </button>
+                <button onclick="recordAnswer(1)" class="option-btn w-full p-5 text-left bg-white/50 border border-slate-100 rounded-2xl flex items-center group">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mr-4 group-hover:bg-blue-500 group-hover:text-white transition-colors font-bold text-slate-400">B</div>
+                    <span class="text-slate-700 font-medium">有時 / 偶爾發生</span>
+                </button>
+                <button onclick="recordAnswer(2)" class="option-btn w-full p-5 text-left bg-white/50 border border-slate-100 rounded-2xl flex items-center group">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mr-4 group-hover:bg-blue-500 group-hover:text-white transition-colors font-bold text-slate-400">C</div>
+                    <span class="text-slate-700 font-medium">經常 / 大部分時間</span>
+                </button>
+                <button onclick="recordAnswer(3.333)" class="option-btn w-full p-5 text-left bg-white/50 border border-slate-100 rounded-2xl flex items-center group">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 flex items-center justify-center mr-4 group-hover:bg-blue-500 group-hover:text-white transition-colors font-bold text-slate-400">D</div>
+                    <span class="text-slate-700 font-medium">總是 / 極度頻繁</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 結果介面 -->
+        <div id="result-screen" class="hidden glass-card rounded-[2.5rem] p-8 md:p-10 animate__animated animate__fadeIn">
+            <div class="text-center mb-8">
+                <span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">您的情緒指數評分</span>
+                <div id="final-score" class="text-7xl font-black text-slate-800 my-2">0</div>
+                <div id="status-tag" class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-2">檢測狀態</div>
+            </div>
+
+            <div class="space-y-6 mb-10">
+                <div class="bg-white/60 p-6 rounded-3xl border border-white">
+                    <h4 class="text-slate-800 font-bold mb-2 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"></path></svg>
+                        當下狀態
+                    </h4>
+                    <p id="status-desc" class="text-slate-600 text-sm leading-relaxed"></p>
+                </div>
+
+                <div class="bg-slate-800 text-slate-200 p-6 rounded-3xl shadow-xl">
+                    <h4 class="text-white font-bold mb-2 flex items-center">
+                        <svg class="w-4 h-4 mr-2 text-pink-400" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM5.884 6.98a1 1 0 10-1.415-1.414l-.707.707a1 1 0 101.414 1.415l.707-.708zm11.232 2.121a1 1 0 00-1.414-1.414l-.707.707a1 1 0 101.414 1.414l.707-.707zM5 10a1 1 0 011-1h1a1 1 0 100-2H6a3 3 0 00-3 3v1a1 1 0 102 0v-1zM9 13a1 1 0 011-1h1a1 1 0 100-2h-1a3 3 0 00-3 3v1a1 1 0 102 0v-1zM8.59 5.884a1 1 0 10-1.415 1.415l.708.707a1 1 0 001.414-1.414l-.707-.708zm4.426 11.232a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414l.707.707z"></path></svg>
+                        專家建議
+                    </h4>
+                    <p id="advice-text" class="text-slate-300 text-sm leading-relaxed"></p>
+                </div>
+                
+                <div class="text-[10px] text-slate-400 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p class="font-bold mb-1">求助資訊：</p>
+                    <p>• 撒瑪利亞防止自殺會：2389 2222 (24小時)</p>
+                    <p>• 生命熱線：2382 0000 | 向晴熱線：18288</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="location.reload()" class="btn-outline py-4 rounded-xl font-bold">重新測試</button>
+                <a href="https://hypnosistrainingacademy.hk/" target="_blank" class="btn-primary py-4 rounded-xl font-bold text-center block">聯絡學院</a>
+            </div>
+
+            <p class="mt-8 text-[9px] text-slate-400 text-center leading-tight">
+                免責聲明：本工具僅供自我覺察參考。若有自傷念頭，請立即前往急症室或致電 999。
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { cat: "焦慮與生理反應", q: "我會為了尚未發生、或者微不足道的小事感到憂慮。" },
+            { cat: "焦慮與生理反應", q: "我感到坐立難安，難以放鬆下來。" },
+            { cat: "焦慮與生理反應", q: "我察覺到自己有肌肉緊繃、頭痛或胃部不適，且查無病因。" },
+            { cat: "焦慮與生理反應", q: "我感到心跳加快、呼吸淺快，或手心容易出汗。" },
+            { cat: "焦慮與生理反應", q: "我很難入睡，或者睡眠品質很差（易醒、多夢）。" },
+            { cat: "抑鬱與能量耗損", q: "我對以往感興趣的事情失去了熱情與好奇心。" },
+            { cat: "抑鬱與能量耗損", q: "我感到情緒低落、憂慮，甚至覺得未來沒有希望。" },
+            { cat: "抑鬱與能量耗損", q: "我覺得體力透支，即使休息充足，仍感到深度疲憊。" },
+            { cat: "抑鬱與能量耗損", q: "我發現自己難以集中注意力，反應似乎變得遲鈍。" },
+            { cat: "抑鬱與能量耗損", q: "我覺得自己像是在「自動導航」模式下生活，缺乏真實的生命感。" },
+            { cat: "壓力與情緒飽和", q: "我覺得生活中的責任與要求超出了我的應對能力。" },
+            { cat: "壓力與情緒飽和", q: "我發現自己變得容易焦躁，會為了小事發脾氣。" },
+            { cat: "壓力與情緒飽和", q: "我感覺內心被塞滿了，無法再承受任何一點額外的情緒訊息。" },
+            { cat: "壓力與情緒飽和", q: "我覺得世界運作得太快，我快要跟不上了。" },
+            { cat: "壓力與情緒飽和", q: "即使是簡單的決策也會讓我感到心理負擔沈重。" },
+            { cat: "自我價值與社交疏離", q: "我覺得自己不如身邊的人，甚至覺得自己是個失敗者。" },
+            { cat: "自我價值與社交疏離", q: "我對自己感到失望，經常進行強烈的自我批評。" },
+            { cat: "自我價值與社交疏離", q: "我感到與周圍的人格格不入，即便在人群中也覺得孤獨。" },
+            { cat: "自我價值與社交疏離", q: "我發現其他人並不真正理解我的感受。" },
+            { cat: "自我價值與社交疏離", q: "我覺得自己的存在對於世界或他人來說並不重要。" },
+            { cat: "逃避與心理防禦", q: "我會刻意拖延那些讓我感到壓力大的任務。" },
+            { cat: "逃避與心理防禦", q: "我會透過過度使用社交媒體、進食或睡覺來逃避現實。" },
+            { cat: "逃避與心理防禦", q: "我發現自己越來越不想與人溝通，甚至害怕社交。" },
+            { cat: "逃避與心理防禦", q: "面對困難時，我第一反應是「消失」或「躲起來」。" },
+            { cat: "逃避與心理防禦", q: "我對情感反應變得麻木，好像已經失去了大笑或大哭的能力。" },
+            { cat: "社會比較壓力", q: "看到他人在社群媒體上的成功或快樂，我會感到莫名的失落或焦慮。" },
+            { cat: "社會比較壓力", q: "我經常覺得自己的人生進度（事業、感情等）落後於同齡人。" },
+            { cat: "社會比較壓力", q: "我會為了符合「大眾認可的成功標準」而勉強自己，即使那並非我真心所求。" },
+            { cat: "社會比較壓力", q: "我覺得別人的生活似乎都比我輕鬆順遂，只有我在泥濘中掙扎。" },
+            { cat: "社會比較壓力", q: "我會不自覺地拿自己的缺點去對比別人的優點，導致心情低落。" }
+        ];
+
+        let currentIdx = 0;
+        let score = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            if (currentIdx >= questions.length) {
+                renderResult();
+                return;
+            }
+            const q = questions[currentIdx];
+            document.getElementById('question-text').innerText = q.q;
+            document.getElementById('category-label').innerText = q.cat;
+            document.getElementById('progress-text').innerText = `${String(currentIdx + 1).padStart(2, '0')} / ${questions.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+        }
+
+        function recordAnswer(points) {
+            score += points;
+            currentIdx++;
+            
+            // 轉場動畫
+            const qBox = document.getElementById('quiz-screen');
+            qBox.classList.remove('animate__fadeIn');
+            void qBox.offsetWidth;
+            qBox.classList.add('animate__fadeIn');
+            
+            renderQuestion();
+        }
+
+        function renderResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            const finalScore = Math.min(Math.round(score), 100);
+            document.getElementById('final-score').innerText = finalScore;
+
+            const tag = document.getElementById('status-tag');
+            const desc = document.getElementById('status-desc');
+            const advice = document.getElementById('advice-text');
+
+            if (finalScore <= 25) {
+                tag.innerText = "情緒微風期 (身心健康平衡)";
+                tag.className = "inline-block px-4 py-1 rounded-full text-sm font-bold mb-2 bg-green-100 text-green-600";
+                desc.innerText = "目前你的情緒與壓力指標處於非常理想的水平，擁有穩定的自我調節能力。";
+                advice.innerText = "繼續保持良好的生活作息與這種自我覺察習慣。建議可以嘗試學習自我催眠來鞏固這份內在力量，增強潛意識的資源儲備。";
+            } else if (finalScore <= 50) {
+                tag.innerText = "情緒陰雨期 (輕度負荷狀態)";
+                tag.className = "inline-block px-4 py-1 rounded-full text-sm font-bold mb-2 bg-yellow-100 text-yellow-600";
+                desc.innerText = "你的身心已經開始累積壓力，部分焦慮或疲勞感已偶爾干擾生活節奏，身體正在提醒你需要關注自己。";
+                advice.innerText = "這是一個調整的契機。建議配合一些外在的練習如正念，冥想，自我催眠，規律運動等。每天預留與自己對話的時間，若情況持續兩週以上，可考慮向外界或與學院尋求協助。";
+            } else if (finalScore <= 75) {
+                tag.innerText = "情緒風暴期 (高度壓力警報)";
+                tag.className = "inline-block px-4 py-1 rounded-full text-sm font-bold mb-2 bg-orange-100 text-orange-600";
+                desc.innerText = "你的身心系統正處於過度運轉狀態。抑鬱與焦慮指標顯著提升，且伴隨明顯的生理反應，內在系統正發出求救訊號。";
+                advice.innerText = "目前壓力已顯著影響生活品質。建議暫停高壓活動，尋求外界的專業協助如心理輔導，催眠治療或其他有助減壓和釋放負面情緒的方法等，避免進入情緒崩潰狀態。";
+            } else {
+                tag.innerText = "情緒海嘯期 (急需專業介入)";
+                tag.className = "inline-block px-4 py-1 rounded-full text-sm font-bold mb-2 bg-red-100 text-red-600";
+                desc.innerText = "你的情緒指數已達極限，身心負荷處於崩潰邊緣。可能伴隨明顯的抑鬱或自殘傾向和創傷反應。";
+                advice.innerText = "請務必重視這個結果。目前狀況不建議獨自處理。請立即尋求精神科醫生或臨床心理學家的評估，以診斷是否有情緒病的情況，或聯絡專業機構。尋求幫助是勇敢且正確的第一步。";
+            }
+        }
+    </script>
+</body>
+</html>
